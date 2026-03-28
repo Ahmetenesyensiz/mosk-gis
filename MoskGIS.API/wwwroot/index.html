@@ -1,0 +1,86 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOSK GIS — Harita Yönetimi</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <!-- Leaflet-Geoman CSS (çizim araçları toolbar'ı) -->
+    <link rel="stylesheet" href="https://unpkg.com/@geoman-io/leaflet-geoman-free@2.17.0/dist/leaflet-geoman.css" />
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <div id="app">
+        <!-- Sol panel: kayıtlı çizimler ve katman kontrolü -->
+        <div id="sidebar">
+            <div id="sidebar-header">
+                <h2>MOSK GIS</h2>
+                <p>Geometri Yönetimi</p>
+            </div>
+
+            <!-- Katman filtresi -->
+            <div id="layer-controls">
+                <h3>Katmanlar</h3>
+                <label><input type="checkbox" id="toggle-points" checked> Noktalar</label>
+                <label><input type="checkbox" id="toggle-lines" checked> Çizgiler</label>
+                <label><input type="checkbox" id="toggle-polygons" checked> Alanlar</label>
+                <hr style="border-color:#2e3f54; margin: 8px 0;">
+                <!-- WMS katmanı — başlangıçta kapalı, ağır yüklenebilir -->
+                <label><input type="checkbox" id="toggle-wms"> TUCBS Altyapı (WMS)</label>
+            </div>
+
+            <!-- Kayıtlı geometriler listesi -->
+            <div id="feature-list">
+                <h3>Kayıtlı Geometriler</h3>
+                <div id="features-container">
+                    <p class="empty-msg">Henüz çizim yapılmadı.</p>
+                </div>
+            </div>
+
+            <!-- Mekansal sorgu -->
+            <div id="spatial-query-section">
+                <h3>Mekansal Analiz</h3>
+                <p class="hint">Butona bas → haritaya sorgu alanı çiz → sonuçları gör.</p>
+                <button id="btn-spatial-query">
+                    Alan İçindeki Geometrileri Bul
+                </button>
+                <div id="query-results"></div>
+            </div>
+        </div>
+
+        <!-- Harita alanı -->
+        <div id="map"></div>
+    </div>
+
+    <!-- Geometri kaydetme modal -->
+    <div id="modal-overlay" class="hidden">
+        <div id="modal">
+            <h3>Geometri Bilgileri</h3>
+            <div class="form-group">
+                <label for="input-name">Ad *</label>
+                <input type="text" id="input-name" placeholder="Örn: Belediye Binası" />
+            </div>
+            <div class="form-group">
+                <label for="input-desc">Açıklama</label>
+                <textarea id="input-desc" placeholder="İsteğe bağlı açıklama..." rows="3"></textarea>
+            </div>
+            <div class="modal-buttons">
+                <button id="btn-save">Kaydet</button>
+                <button id="btn-cancel">İptal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Leaflet-Geoman JS -->
+    <script src="https://unpkg.com/@geoman-io/leaflet-geoman-free@2.17.0/dist/leaflet-geoman.min.js"></script>
+
+    <script src="app.js"></script>
+</body>
+</html> 

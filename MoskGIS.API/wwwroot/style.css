@@ -1,0 +1,268 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 14px;
+}
+
+#app {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* SOL PANEL */
+#sidebar {
+    width: 300px;
+    min-width: 300px;
+    background: #1e2a38;
+    color: #e0e6ed;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+#sidebar-header {
+    padding: 20px 16px 12px;
+    border-bottom: 1px solid #2e3f54;
+}
+
+    #sidebar-header h2 {
+        color: #4fc3f7;
+        font-size: 18px;
+    }
+
+    #sidebar-header p {
+        color: #7a92a8;
+        font-size: 12px;
+        margin-top: 2px;
+    }
+
+#layer-controls, #feature-list, #spatial-query-section {
+    padding: 14px 16px;
+    border-bottom: 1px solid #2e3f54;
+}
+
+    #layer-controls h3, #feature-list h3, #spatial-query-section h3 {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        color: #7a92a8;
+        margin-bottom: 10px;
+    }
+
+    #layer-controls label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 6px;
+        cursor: pointer;
+    }
+
+/* FEATURE LIST */
+.feature-item {
+    background: #263545;
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+    .feature-item:hover {
+        background: #2e4058;
+    }
+
+    .feature-item .fname {
+        font-weight: 600;
+        font-size: 13px;
+        color: #e0e6ed;
+    }
+
+    .feature-item .ftype {
+        font-size: 11px;
+        color: #4fc3f7;
+        margin-top: 2px;
+    }
+
+    .feature-item .fdesc {
+        font-size: 11px;
+        color: #7a92a8;
+        margin-top: 4px;
+    }
+
+    .feature-item .factions {
+        display: flex;
+        gap: 8px;
+        margin-top: 8px;
+    }
+
+.factions button {
+    font-size: 11px;
+    padding: 3px 8px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-edit {
+    background: #1565c0;
+    color: white;
+}
+
+.btn-delete {
+    background: #c62828;
+    color: white;
+}
+
+.btn-meta-edit {
+    background: #1565c0;
+    color: white;
+    font-size: 11px;
+    padding: 3px 8px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-geo-edit {
+    background: #6a1b9a;
+    color: white;
+    font-size: 11px;
+    padding: 3px 8px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.empty-msg {
+    color: #7a92a8;
+    font-size: 12px;
+    font-style: italic;
+}
+
+.hint {
+    color: #7a92a8;
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+#btn-spatial-query {
+    width: 100%;
+    padding: 8px;
+    background: #00897b;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+    #btn-spatial-query:disabled {
+        background: #37474f;
+        cursor: not-allowed;
+    }
+
+#query-results {
+    margin-top: 10px;
+}
+
+.query-result-item {
+    font-size: 12px;
+    color: #a5d6a7;
+    padding: 4px 0;
+    border-bottom: 1px solid #2e3f54;
+}
+
+/* HARİTA */
+#map {
+    flex: 1;
+    height: 100vh;
+}
+
+/* MODAL */
+#modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+    #modal-overlay.hidden {
+        display: none;
+    }
+
+#modal {
+    background: white;
+    border-radius: 10px;
+    padding: 28px;
+    width: 360px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+    #modal h3 {
+        margin-bottom: 18px;
+        color: #1e2a38;
+    }
+
+.form-group {
+    margin-bottom: 14px;
+}
+
+    .form-group label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        color: #555;
+        margin-bottom: 4px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        padding: 8px 10px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 14px;
+        font-family: inherit;
+    }
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+    .modal-buttons button {
+        flex: 1;
+        padding: 10px;
+        border: none;
+        border-radius: 6px;
+        font-size: 14px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+#btn-save {
+    background: #1565c0;
+    color: white;
+}
+
+#btn-cancel {
+    background: #eee;
+    color: #333;
+}
+
+/* Çizim modu aktifken haritadaki geometrilere tıklamayı engelle */
+#map.drawing-mode .leaflet-overlay-pane,
+#map.drawing-mode .leaflet-marker-pane {
+    pointer-events: none !important;
+}

@@ -1,0 +1,6 @@
+@MoskGIS.API_HostAddress = http://localhost:5277
+
+GET {{MoskGIS.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,36 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.log
+
+# EF Core Migrations geçici dosyaları
+# (migrations klasörünü silme — veritabanı şeması için gerekli)
+
+# Hassas bilgiler — bu dosyayı asla commit etme
+appsettings.Development.json
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# NuGet
+*.nupkg
+.nuget/
+packages/
+# --- Guvenlik: secret dosyalari commit edilmez ---
+MoskGIS.API/appsettings.json
+MoskGIS.API/appsettings.Development.json
+**/.sonarqube/
+.env
+.env.*
+*.pdf
+*.rar
+*.zip
